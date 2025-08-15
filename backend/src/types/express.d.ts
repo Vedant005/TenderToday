@@ -1,12 +1,11 @@
-// backend/src/types/express.d.ts
-declare namespace Express {
-  export interface Request {
+import "express";
+
+declare module "express-serve-static-core" {
+  interface Request {
     user?: {
-      id: number;
-      email: string;
-      companyId?: number;
+      userId: string;
+      companyId: string | null;
+      role: "COMPANY_USER" | "ADMIN";
     };
-    // If you implement a generic ownsResource middleware
-    // resource?: any; // To attach fetched resource for convenience
   }
 }
